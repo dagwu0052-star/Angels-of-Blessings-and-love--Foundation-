@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HopeHearts Foundation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      overflow-x: hidden;
+    }
+    header {
+      background: #005f73;
+      padding: 20px;
+      color: white;
+      text-align: center;
+      animation: fadeIn 2s ease;
+    }
+    .hero {
+      padding: 50px 20px;
+      text-align: center;
+      background: #94d2bd;
+      color: #003d44;
+      animation: fadeUp 2s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideIn {
+      from { transform: translateY(-40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes fadeUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .section {
+      background: white;
+      padding: 25px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      animation: fadeUp 1.2s ease;
+    }
+    h2 {
+      color: #005f73;
+    }
+    .donate-btn {
+      display: inline-block;
+      padding: 15px 25px;
+      background: #ee9b00;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+    .donate-btn:hover {
+      background: #ca7f00;
+      transform: scale(1.05);
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.2);
+      animation: fadeIn 2s ease;
+    }
+    .testimony {
+      background: #edf6f9;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      border-left: 6px solid #005f73;
+      animation: fadeUp 1.2s ease;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #003d44;
+      color: white;
+      margin-top: 40px;
+      animation: fadeIn 2s ease;
+    }
+    .floating-donate {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #ee9b00;
+      padding: 15px 22px;
+      color: white;
+      border-radius: 50px;
+      font-size: 18px;
+      text-decoration: none;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      z-index: 999;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Emotional Music -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="https://www.fesliyanstudios.com/play-mp3/387" type="audio/mpeg">
+  </audio>
+
+  <script>
+    document.addEventListener('click', function() {
+      const music = document.getElementById('bgMusic');
+      if (music.paused) music.play();
+    });
+  </script>
+
+  <!-- Donate Now Floating Button -->
+  <a href="#donate" class="floating-donate">Donate Now</a>
+
+  <header>
+    <h1>HopeHearts Foundation</h1>
+    <p>Supporting Orphans & The Less Privileged</p>
+  </header>
+
+  <!-- Slideshow Section -->
+  <div class="slideshow-container" style="position:relative; max-width:100%; overflow:hidden; background:#000;">
+    <div class="slide fade">
+      <video src="https://www.w3schools.com/html/mov_bbb.mp4" autoplay muted loop style="width:100%; border-radius:0;"></video>
+      <div class="caption">Bringing hope to orphans through love, food & education</div>
+    </div>
+
+    <div class="slide fade">
+      <video src="https://www.w3schools.com/html/movie.mp4" autoplay muted loop style="width:100%; border-radius:0;"></video>
+      <div class="caption">Supporting children with disabilities with care & dignity</div>
+    </div>
+
+    <div class="slide fade">
+      <img src="https://via.placeholder.com/1600x700?text=Helping+the+Less+Privileged" style="width:100%;" />
+      <div class="caption">Every donation creates a future full of possibilities</div>
+    </div>
+  </div>
+
+  <script>
+    let slideIndex = 0;
+    showSlides();
+    function showSlides() {
+      let slides = document.getElementsByClassName("slide");
+      for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";
+      slideIndex++;
+      if (slideIndex > slides.length) slideIndex = 1;
+      slides[slideIndex-1].style.display = "block";
+      setTimeout(showSlides, 7000);
+    }
+  </script>
+
+</body>
+</html>
